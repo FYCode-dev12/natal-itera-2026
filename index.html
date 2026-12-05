@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal ITERA 2026 — Christ is Born to Become Like Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#070b1f; --night2:#111a3d; --gold:#f0c46c; --gold2:#ffe3a3; --wine:#8e2232;
+  --ink:#f4efe4; --muted:#b9b4c9; --pine:#1f5a45;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--night);overflow:hidden;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#sky{position:fixed;inset:0;z-index:0}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(40% 35% at 20% 15%, rgba(142,34,50,.35), transparent 70%),
+   radial-gradient(45% 40% at 85% 25%, rgba(31,90,69,.30), transparent 70%),
+   radial-gradient(50% 45% at 50% 110%, rgba(240,196,108,.18), transparent 70%);
+  animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) rotate(3deg) scale(1.05)}}
+
+/* fixed 16:9 stage, scaled to fit */
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;z-index:2;transform-origin:center}
+.slide{position:absolute;inset:0;padding:80px 110px;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;visibility:hidden;transform:scale(1.04);filter:blur(8px);
+  transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s var(--ease),visibility 0s 1s}
+.slide.active{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s var(--ease)}
+.slide.prev{transform:scale(.94) translateX(-60px)}
+
+/* entrance animations */
+[data-a]{opacity:0;transition:opacity .9s var(--ease),transform 1s var(--ease),clip-path 1.2s var(--ease),filter 1s var(--ease);transition-delay:calc(var(--d,0) * 1s + .35s)}
+[data-a=up]{transform:translateY(40px)}
+[data-a=down]{transform:translateY(-30px)}
+[data-a=left]{transform:translateX(-60px)}
+[data-a=right]{transform:translateX(60px)}
+[data-a=zoom]{transform:scale(.85)}
+[data-a=blur]{filter:blur(14px);transform:scale(1.06)}
+[data-a=reveal]{clip-path:inset(0 100% 0 0)}
+[data-a=rise]{clip-path:inset(100% 0 0 0);transform:translateY(20px)}
+.active [data-a]{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}
+
+/* type */
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:.005em}
+h1{font-size:132px;line-height:1;color:var(--ink)}
+h2{font-size:64px;line-height:1.1}
+.gold{color:var(--gold)}
+.shine{background:linear-gradient(100deg,var(--gold) 20%,var(--gold2) 40%,#fff 50%,var(--gold2) 60%,var(--gold) 80%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.kicker{font-size:22px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+/* framed images — original image shown whole, never cropped */
+.frame{position:relative;padding:14px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(240,196,108,.35);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(240,196,108,.12)}
+.frame img{display:block;border-radius:12px;max-width:100%;max-height:100%;object-fit:contain}
+.frame::after{content:"";position:absolute;inset:-1px;border-radius:22px;pointer-events:none;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,227,163,.35) 50%,transparent 70%);background-size:300% 100%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;
+  animation:edge 5s linear infinite}
+@keyframes edge{from{background-position:150% 0}to{background-position:-150% 0}}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.row{display:flex;align-items:center;gap:80px;height:100%}
+.col{flex:1;min-width:0}
+.center{align-items:center;text-align:center}
+
+/* slide 1 */
+.s1 .star{width:120px;height:120px;margin:0 auto 26px;position:relative}
+.s1 .star svg{width:100%;height:100%;filter:drop-shadow(0 0 24px rgba(255,227,163,.9));animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.12) rotate(8deg);filter:drop-shadow(0 0 40px rgba(255,227,163,1))}}
+.s1 .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:52px;margin-top:26px;color:var(--ink)}
+.s1 .ref{margin-top:22px;display:inline-block;padding:12px 34px;border-radius:999px;border:1px solid rgba(240,196,108,.5);color:var(--gold);font-size:26px;letter-spacing:.12em}
+
+/* slide 3 */
+.chips{display:flex;flex-direction:column;gap:22px;margin-top:50px}
+.chip{display:flex;align-items:center;gap:24px;font-size:32px;padding:22px 30px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);width:fit-content}
+.chip i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(240,196,108,.15);color:var(--gold);font-style:normal;font-size:22px;flex:none}
+.monogram{width:360px;height:360px;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:170px;color:var(--gold);
+  background:radial-gradient(circle at 35% 30%,rgba(240,196,108,.25),rgba(142,34,50,.25) 60%,transparent 72%);border:1px solid rgba(240,196,108,.4);position:relative}
+.monogram::before{content:"";position:absolute;inset:-24px;border-radius:50%;border:1px dashed rgba(240,196,108,.35);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* slide 10 */
+.verse{font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1.45;color:#ebe5d8;margin-top:36px}
+.verse>span{display:block;margin-bottom:14px}
+.verse b{font-family:"Plus Jakarta Sans",sans-serif;font-size:22px;color:var(--gold);font-weight:700;vertical-align:.35em;margin:0 6px 0 4px;padding:3px 10px;border-radius:999px;background:rgba(240,196,108,.12)}
+.hl{color:var(--gold);position:relative}
+.hl2{color:#ff8a98}
+
+/* slide 12 */
+.contrast{display:grid;gap:28px;margin-top:10px}
+.card{padding:36px 44px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:38px;line-height:1.35}
+.card.warm{background:linear-gradient(135deg,rgba(142,34,50,.45),rgba(142,34,50,.12));border-color:rgba(255,138,152,.35)}
+.song{margin-top:60px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:60px;text-align:center;color:var(--gold2)}
+.song .note{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-8deg)}}
+
+/* slide 14 */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:46px}
+.pair{padding:30px 36px;border-radius:22px;font-size:32px;line-height:1.35;display:flex;gap:18px;align-items:flex-start}
+.pair.no{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+.pair.yes{background:linear-gradient(135deg,rgba(240,196,108,.22),rgba(240,196,108,.06));border:1px solid rgba(240,196,108,.45)}
+.pair .dash{color:var(--gold);flex:none}
+
+/* slide 15 */
+.rrr{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:20px}
+.r{padding:56px 40px;border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.r .big{position:absolute;top:-30px;right:10px;font-family:"Cormorant Garamond",serif;font-size:300px;line-height:1;color:rgba(240,196,108,.13)}
+.r p{font-size:44px;line-height:1.2;font-family:"Cormorant Garamond",serif;font-weight:600}
+.r p em{font-style:italic;color:var(--gold)}
+.r:nth-child(3){background:linear-gradient(160deg,rgba(240,196,108,.25),rgba(142,34,50,.2));border-color:rgba(240,196,108,.5)}
+
+/* slide 16 */
+.lyrics{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.lyrics p{font-size:38px;line-height:1.3;margin-bottom:18px;font-family:"Cormorant Garamond",serif;font-weight:600}
+.lyrics .reff{padding:40px 46px;border-radius:26px;background:linear-gradient(150deg,rgba(142,34,50,.5),rgba(31,90,69,.25));border:1px solid rgba(240,196,108,.4)}
+.lyrics .reff p{color:var(--gold2)}
+.tag{display:inline-block;font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:700}
+
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--wine),var(--gold));z-index:5;transition:width .8s var(--ease);box-shadow:0 0 14px var(--gold)}
+#count{position:fixed;right:28px;bottom:20px;z-index:5;font-size:14px;letter-spacing:.2em;color:var(--muted);font-variant-numeric:tabular-nums}
+#hint{position:fixed;left:28px;bottom:18px;z-index:5;font-size:13px;color:rgba(185,180,201,.6);transition:opacity 1s}
+.nav{position:fixed;top:50%;z-index:5;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(7,11,31,.4);color:var(--ink);font-size:24px;cursor:pointer;opacity:0;transition:opacity .3s,background .3s;backdrop-filter:blur(6px)}
+body:hover .nav{opacity:.6}.nav:hover{opacity:1!important;background:rgba(240,196,108,.25)}
+.nav:focus-visible{opacity:1;outline:2px solid var(--gold);outline-offset:3px}
+#prevBtn{left:20px}#nextBtn{right:20px}
+.static *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="aurora"></div>
+
+<main id="stage">
+
+<!-- 1 -->
+<section class="slide s1 center" style="justify-content:center">
+  <div class="star" data-a="zoom"><svg viewBox="0 0 100 100"><defs><radialGradient id="g"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f0c46c"/></radialGradient></defs><path fill="url(#g)" d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44Z"/><path fill="url(#g)" opacity=".6" d="M50 22 L53 47 L78 50 L53 53 L50 78 L47 53 L22 50 L47 47Z" transform="rotate(45 50 50)"/></svg></div>
+  <h1 data-a="blur" style="--d:.3"><span class="shine">Natal ITERA 2026 M</span></h1>
+  <p class="sub" data-a="up" style="--d:.9">Christ is Born to Become Like Us</p>
+  <p data-a="up" style="--d:1.3"><span class="ref">Filipi 2: 5-8</span></p>
+</section>
+
+<!-- 2 -->
+<section class="slide center" style="align-items:center">
+  <div class="frame float" data-a="blur" style="height:740px"><img src="assets/image1.jpg" alt="Gedung gereja" style="height:712px;width:auto"></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="row">
+    <div class="col">
+      <h2 data-a="reveal" style="font-size:66px">Markus Boone, S.Th, M.Div, M.Th, CLC.</h2>
+      <div class="chips">
+        <div class="chip" data-a="left" style="--d:.6"><i>✦</i>Sertifikasi ACSI (PEC)</div>
+        <div class="chip" data-a="left" style="--d:.8"><i>✦</i>Direktur Persekolahan</div>
+        <div class="chip" data-a="left" style="--d:1"><i>✦</i>Gembala GKY Bandar Lampung</div>
+      </div>
+    </div>
+    <div data-a="zoom" style="--d:.3"><div class="monogram"><svg viewBox="0 0 100 100" style="width:150px;filter:drop-shadow(0 0 20px rgba(255,227,163,.8))"><path fill="#f0c46c" d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44Z"/></svg></div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide center" style="align-items:center">
+  <h2 data-a="down">Apresiasi kejujuran teman server sebelah</h2>
+  <div class="frame float" data-a="zoom" style="--d:.5;margin-top:56px"><img src="assets/image9.png" alt="Ilustrasi kejujuran" style="width:720px;height:auto"></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="row">
+    <div class="col"><h2 data-a="left" style="font-size:150px"><span class="shine">Mosok….</span></h2></div>
+    <div class="frame float" data-a="right" style="--d:.4"><img src="assets/image6.png" alt="Ilustrasi" style="width:780px;height:auto"></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide center" style="align-items:center">
+  <div class="frame" data-a="rise"><img src="assets/image3.png" alt="Poster Blusukan" style="height:712px;width:auto"></div>
+</section>
+
+<!-- 7 -->
+<section class="slide center" style="align-items:center">
+  <div class="frame float" data-a="blur"><img src="assets/image4.png" alt="Foto kunjungan" style="width:1180px;height:auto"></div>
+</section>
+
+<!-- 8 -->
+<section class="slide center" style="align-items:center">
+  <div class="frame float" data-a="zoom"><img src="assets/image5.png" alt="Foto kunjungan" style="height:712px;width:auto"></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="row">
+    <div class="col"><h2 data-a="left" style="font-size:76px">Jadi bukan masalah bisa tidak bisa, <span class="shine">tapi mau tidak mau!</span></h2></div>
+    <div class="frame float" data-a="zoom" style="--d:.5"><img src="assets/image8.png" alt="Word of God" style="height:712px;width:auto"></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" style="padding-top:70px;padding-bottom:70px">
+  <h2 data-a="reveal">Bukan masalah <span class="hl2">KUASA</span>, tapi masalah <span class="shine">KASIH</span></h2>
+  <p class="verse">
+    <span data-a="up" style="--d:.6"><b>Filipi 2:5</b>Hendaklah kamu dalam hidupmu bersama, menaruh pikiran dan perasaan yang terdapat juga dalam Kristus Yesus,</span>
+    <span data-a="up" style="--d:1.2"><b>2:6</b>yang walaupun dalam rupa Allah, tidak menganggap kesetaraan dengan Allah itu sebagai milik yang harus dipertahankan,</span>
+    <span data-a="up" style="--d:1.8"><b>2:7</b>melainkan telah mengosongkan diri-Nya sendiri, dan mengambil rupa seorang hamba, dan menjadi sama dengan manusia.</span>
+    <span data-a="up" style="--d:2.4"><b>2:8</b>Dan dalam keadaan sebagai manusia, Ia telah merendahkan diri-Nya dan taat sampai mati, <span class="gold">bahkan sampai mati di kayu salib.</span></span>
+  </p>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="row">
+    <div class="col"><h2 data-a="left" style="font-size:66px">Lagi pula, dalam ekosistem yang Tuhan ciptakan apa sih yang <span class="shine">jelek / jijik?</span></h2></div>
+    <div class="frame float" data-a="right" style="--d:.4"><img src="assets/image7.png" alt="Rantai makanan ekosistem" style="width:720px;height:auto"></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="contrast">
+    <div class="card" data-a="left">yang jadi tantangan kasih itu bukan masalah kotornya <span style="color:var(--muted)">(harfiah / literal)</span></div>
+    <div class="card warm" data-a="right" style="--d:.6">tapi yang masalah adalah <span class="gold">“kotornya”</span> <span style="color:var(--muted)">(kiasan/metafora)</span></div>
+  </div>
+  <p class="song" data-a="blur" style="--d:1.3">“karena kita” “we are the reason” <span class="note">🎶</span></p>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="row">
+    <div class="col"><h2 data-a="left" style="font-size:78px">Manusia seharusnya menjilat Tuhan dan <span class="shine">bukan Tuhan yang bersihkan kita.</span></h2></div>
+    <div class="frame float" data-a="zoom" style="--d:.5"><img src="assets/image2.png" alt="A bitter truth" style="height:712px;width:auto"></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <h2 data-a="reveal" style="font-size:56px">Makanya ini <span class="shine">KABAR BAIK</span> karena melampaui pemikiran dan intuisi manusia.</h2>
+  <div class="pairs">
+    <div class="pair no" data-a="up" style="--d:.6"><span class="dash">-</span><span>Manusia bisa selesaikan sendiri dosanya ❌</span></div>
+    <div class="pair yes" data-a="up" style="--d:1"><span class="dash">-</span><span>Tuhan yang selesaikan dosa manusia ✅</span></div>
+    <div class="pair no" data-a="up" style="--d:1.4"><span class="dash">-</span><span>manusia mengalami hidup yang kosong</span></div>
+    <div class="pair yes" data-a="up" style="--d:1.8"><span class="dash">-</span><span>Tuhan mengisi hidup yang kosong (tujuan dicipta adalah bersama DIA)</span></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="rrr">
+    <div class="r" data-a="rise" style="--d:.1"><span class="big">R</span><p><em>Reaction</em> is physical</p></div>
+    <div class="r" data-a="rise" style="--d:.5"><span class="big">R</span><p><em>Relation</em> is social</p></div>
+    <div class="r" data-a="rise" style="--d:.9"><span class="big">R</span><p><em>Regeneration</em> is spiritual</p></div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="lyrics">
+    <div>
+      <p data-a="up" style="--d:.1">Waktu Kecil Kita Merindukan Natal</p>
+      <p data-a="up" style="--d:.4">Hadiah Yang Indah Dan Menawan</p>
+      <p data-a="up" style="--d:.7">Namun Tak Menyadari Seorang Bayi T'lah Lahir</p>
+      <p data-a="up" style="--d:1">Bawa Keselamatan 'Tuk Manusia</p>
+    </div>
+    <div class="reff" data-a="zoom" style="--d:1.4">
+      <span class="tag">Reff:</span>
+      <p data-a="up" style="--d:1.7">Karena Kita Dia Menderita</p>
+      <p data-a="up" style="--d:2">Karena Kita Dia Disalibkan</p>
+      <p data-a="up" style="--d:2.3">Agar Dunia Yang Hilang Diselamatkan</p>
+      <p data-a="up" style="--d:2.6">Dari Hukuman Kekal</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<button class="nav" id="prevBtn" aria-label="Slide sebelumnya">‹</button>
+<button class="nav" id="nextBtn" aria-label="Slide berikutnya">›</button>
+<div id="bar"></div>
+<div id="count"></div>
+<div id="hint">← → / klik untuk pindah · F layar penuh</div>
+
+<script>
+if(location.search.includes('static'))document.body.classList.add('static');
+// ---- stage scaling
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+// ---- navigation
+const slides=[...document.querySelectorAll('.slide')];
+const bar=document.getElementById('bar'),count=document.getElementById('count');
+let cur=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function show(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i)});
+  cur=i;bar.style.width=((i+1)/slides.length*100)+'%';
+  count.textContent=String(i+1).padStart(2,'0')+' / '+slides.length;
+  history.replaceState(null,'','#'+(i+1));
+  burst();
+}
+const next=()=>show(cur+1),prev=()=>show(cur-1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+document.getElementById('nextBtn').onclick=e=>{e.stopPropagation();next()};
+document.getElementById('prevBtn').onclick=e=>{e.stopPropagation();prev()};
+stage.addEventListener('click',e=>{(e.clientX<innerWidth/3)?prev():next()});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)(dx<0?next:prev)();tx=null});
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+
+// ---- sky: stars + snow + sparkle bursts
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');let W,H,stars=[],snow=[],sparks=[];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;
+  stars=Array.from({length:180},()=>({x:Math.random()*W,y:Math.random()*H*.85,r:Math.random()*1.3+.3,p:Math.random()*6.28,s:.5+Math.random()*1.5}));
+  snow=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.6)*devicePixelRatio,v:(.3+Math.random()*.9)*devicePixelRatio,w:Math.random()*6.28}))}
+addEventListener('resize',size);size();
+function burst(){const n=40;for(let k=0;k<n;k++){const a=Math.random()*6.28,v=(1+Math.random()*4)*devicePixelRatio;
+  sparks.push({x:W/2+(Math.random()-.5)*W*.6,y:H*.5+(Math.random()-.5)*H*.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(t){
+  cx.clearRect(0,0,W,H);
+  for(const s of stars){const a=.35+.65*Math.abs(Math.sin(t/1000*s.s+s.p));cx.fillStyle=`rgba(255,240,210,${a})`;cx.beginPath();cx.arc(s.x,s.y,s.r*devicePixelRatio,0,6.28);cx.fill()}
+  for(const f of snow){f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W}
+    cx.fillStyle='rgba(255,255,255,.55)';cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}
+  sparks=sparks.filter(p=>p.l>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.015;
+    cx.fillStyle=`rgba(255,227,163,${p.l})`;cx.beginPath();cx.arc(p.x,p.y,1.6*devicePixelRatio,0,6.28);cx.fill()}
+  if(!reduce)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+show(cur);
+</script>
+</body>
+</html>
